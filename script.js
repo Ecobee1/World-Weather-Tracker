@@ -1,6 +1,6 @@
 // 1. Setup variables
 // IMPORTANT: To get real live data, sign up at openweathermap.org and paste your API key below.
-const apiKey = "PASTE_YOUR_API_KEY_HERE"; 
+const apiKey = "2dad13487c4d93a480716be3ea225145"; 
 
 const btn = document.getElementById("search-btn");
 const input = document.getElementById("city-input");
