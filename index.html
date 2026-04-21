@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App | Vibe Coder</title>
+
+  <!-- Modern Font: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="theme-toggle">
+    <div class="toggle-icon sun-icon">☀️</div>
+    <div class="toggle-icon moon-icon">🌙</div>
+  </div>
+
+  <div class="container">
+    <div class="card glass-effect">
+      <h2 class="title">Weather Tracker</h2>
+
+      <div class="search-box">
+        <div class="input-wrapper">
+          <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off" />
+          <ul id="suggestions-box" class="suggestions hidden"></ul>
+        </div>
+        <button id="search-btn" aria-label="Search Weather">
+          <!-- Search Icon (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <p>Fetching forecast...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="error-message" class="hidden">
+        <p id="error-text">City not found.</p>
+      </div>
+
+      <!-- Weather Info -->
+      <div id="weather-info" class="hidden fade-in">
+        <img id="weather-icon" src="" alt="Weather Icon">
+        <h1 id="temp">0°<span>C</span></h1>
+        <h3 id="city">City Name</h3>
+        <p id="desc">Condition</p>
+
+        <div class="details">
+          <div class="col">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z">
+              </path>
+            </svg>
+            <div>
+              <p id="humidity">0%</p>
+              <span>Humidity</span>
+            </div>
+          </div>
+          <div class="col">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+            </svg>
+            <div>
+              <p id="wind">0 km/h</p>
+              <span>Wind Speed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
