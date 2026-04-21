@@ -1,6 +1,6 @@
 // 1. Setup variables
 // IMPORTANT: To get real live data, sign up at openweathermap.org and paste your API key below.
-const apiKey = "2dad13487c4d93a480716be3ea225145"; 
+const apiKey = "d77a22308c1ad669f7795a707e48f94a"; 
 
 const btn = document.getElementById("search-btn");
 const input = document.getElementById("city-input");
@@ -58,7 +58,7 @@ async function checkWeather() {
   loading.classList.remove('hidden');
 
   // The URL address where the weather data lives
-  const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&units=metric&appid=${apiKey}`;
 
   try {
     // Handling the case where the user hasn't added their API Key yet
